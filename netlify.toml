@@ -1,0 +1,21 @@
+# Netlify 배포 설정 — 정적 사이트 (DB·빌드 없음)
+
+[build]
+  # 빌드 과정이 없는 순수 정적 HTML이므로 publish 디렉터리만 지정
+  publish = "."
+  # 빌드 명령 없음 (정적 파일 그대로 배포)
+  command = ""
+
+# 보안·캐시 헤더
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# HTML은 항상 최신을 받도록 캐시하지 않음 (수정 즉시 반영)
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
